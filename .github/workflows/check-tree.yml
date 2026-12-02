@@ -1,0 +1,52 @@
+name: Check Project Tree
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  check-tree:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Verifier les dossiers
+        run: |
+          for dir in site site/img site/css site/js src; do
+            if [ ! -d "$dir" ]; then
+              echo "Dossier manquant : $dir"
+              exit 1
+            fi
+          done
+
+      - name: Verifier les extensions
+        run: |
+          check_extensions() {
+            dir="$1"
+            shift
+
+            while IFS= read -r -d '' file; do
+              valid=false
+
+              for ext in "$@"; do
+                case "$file" in
+                  *"$ext") valid=true ;;
+                esac
+              done
+
+              if [ "$valid" = false ]; then
+                echo "Extension non autorisee : $file"
+                exit 1
+              fi
+            done < <(find "$dir" -maxdepth 1 -type f -print0)
+          }
+
+          check_extensions site .html .php
+          check_extensions site/img .png .jpg
+          check_extensions site/css .css
+          check_extensions site/js .js
+
+          echo "Structure et extensions valides !"
