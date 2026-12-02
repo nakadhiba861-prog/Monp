@@ -1,0 +1,13 @@
+
+name: Mes Dates
+
+on:
+  push:
+
+jobs:
+  afficher-fichiers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Afficher les fichiers
+        run: ls
