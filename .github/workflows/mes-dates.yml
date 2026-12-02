@@ -1,0 +1,27 @@
+name: Mes Dates
+
+on:
+  push:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  afficher-fichiers:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Afficher les fichiers
+        run: ls
+
+      - name: Installer PHP et PHPCS
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: phpcs
+
+      - name: Vérifier le code PHP
+        run: phpcs src/
