@@ -13,3 +13,12 @@ jobs:
 
       - name: Afficher les fichiers
         run: ls
+
+      - name: Installer PHP et PHPCS
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: phpcs
+
+      - name: Vérifier le code PHP
+        run: phpcs src/
